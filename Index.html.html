@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inglês SAP do David</title>
+<meta name="claude:search" content="Curso de inglês do David para consultor SAP TM, com visual estilo Fiori. Flashcards com áudio e teste de pronúncia, homework semanal LIFE e WORK, caminho de 35 casas com PDF e exercícios.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap">
+<style>
+/* Layout: barra shell + abas estilo Fiori, conteúdo em tiles, coluna de 960px */
+:root{--bg:#f5f6f7;--card:#fff;--soft:#eff4f9;--ink:#1d2d3e;--mut:#556b82;--line:#d9e0e7;--pri:#0064d9;--pri2:#e3f0ff;--on:#fff;--shell:#fff;--ok:#256f3a;--okbg:#ebf5cb;--mid:#a45d00;--midbg:#fff3b8;--bad:#aa0808;--badbg:#ffeaf4;--sh:0 0 2px rgba(34,53,72,.2),0 2px 6px rgba(34,53,72,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12171c;--card:#1d232a;--soft:#232b34;--ink:#eaecee;--mut:#a9b4be;--line:#36414d;--pri:#4db1ff;--pri2:#1c3550;--on:#00244a;--shell:#1d232a;--ok:#97dd40;--okbg:#26380f;--mid:#ffb300;--midbg:#3d3008;--bad:#ff8888;--badbg:#431a22;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12171c;--card:#1d232a;--soft:#232b34;--ink:#eaecee;--mut:#a9b4be;--line:#36414d;--pri:#4db1ff;--pri2:#1c3550;--on:#00244a;--shell:#1d232a;--ok:#97dd40;--okbg:#26380f;--mid:#ffb300;--midbg:#3d3008;--bad:#ff8888;--badbg:#431a22;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--shell);box-shadow:var(--sh)}
+.shell{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo{background:linear-gradient(135deg,#00b9f2,#0057c2);color:#fff;font-weight:800;padding:5px 10px;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);padding-right:20px;letter-spacing:.04em}
+.shell h1{font-size:1rem;margin:0;flex:1;min-width:180px}.shell h1 small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
+.slow{font-size:.82rem;display:flex;gap:6px;align-items:center;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px 10px;white-space:nowrap;color:var(--mut);font-weight:600}
+nav button[aria-current=page]{color:var(--pri);border-color:var(--pri)}
+main{padding-block:20px 80px}
+h2{font-size:1.25rem;margin:0 0 4px}h3{font-size:1rem;margin:22px 0 8px}
+.lead{color:var(--mut);margin:0 0 16px}
+.panel{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:18px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:var(--card);border:0;border-radius:16px;box-shadow:var(--sh);padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.tile:hover{box-shadow:0 0 0 2px var(--pri)}
+.tile b{line-height:1.25}.tile span{color:var(--mut);font-size:.82rem}.tile .ic{font-size:1.5rem;margin-top:auto}
+.tile.hero{grid-column:1/-1;min-height:0;background:linear-gradient(120deg,#0057c2,#0a7ad1);color:#fff}.tile.hero span{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px}.stat b{display:block;font-size:2rem;font-weight:300;color:var(--pri);line-height:1.1;font-variant-numeric:tabular-nums}.stat span{font-size:.8rem;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--pri)}
+.btn{border:1px solid var(--pri);background:var(--card);color:var(--pri);border-radius:8px;padding:8px 14px;font-weight:600}
+.btn.fill{background:var(--pri);color:var(--on)}
+.btn.sm{padding:3px 9px;font-size:.85rem}
+.btn.rec{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:0;color:var(--pri);font-weight:600;padding:0;margin-bottom:12px}
+.flash{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:26px 18px;text-align:center;border-top:6px solid var(--pri)}
+.word{font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;color:var(--pri);line-height:1.15;margin:8px 0 14px;overflow-wrap:anywhere}
+.flash .row{justify-content:center}
+.blk{background:var(--soft);border-radius:10px;padding:9px 12px;margin-top:8px;text-align:left}.blk small{display:block;color:var(--mut);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.blk.tip{background:var(--midbg)}
+.pron{margin-top:10px;text-align:left}.pron:empty{display:none}
+.score{font-weight:800;font-size:1.15rem}
+.ok-t{color:var(--ok)}.mid-t{color:var(--mid)}.bad-t{color:var(--bad)}
+.q{margin-bottom:14px}.q .qt{font-weight:600;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.opts{display:grid;gap:8px;margin-top:10px}
+.optr{display:flex;gap:6px}
+.opt{flex:1;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.opt:not(:disabled):hover{border-color:var(--pri)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.hint{margin-top:8px;font-size:.9rem;color:var(--mid)}.fb{margin-top:10px;font-weight:700}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rate button{border:0;border-radius:10px;padding:12px 6px;font-weight:700}.rate small{display:block;font-weight:400}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sq{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 6px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-width:0;position:relative}
+.sq:hover{border-color:var(--pri)}
+.sq .n{font-size:.72rem;color:var(--mut);font-weight:700}.sq .i{font-size:1.5rem}.sq b{font-size:.78rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.sq.done{background:var(--okbg);border-color:var(--ok)}.sq.now{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri2)}
+.lvl{grid-column:1/-1;font-weight:800;margin-top:10px;color:var(--pri)}
+@media(max-width:600px){.board{grid-template-columns:repeat(3,1fr)}}
+ul{padding-left:20px;margin:6px 0}
+.line{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.line>div{flex:1;min-width:0}.line i{color:var(--mut);display:block}
+.search{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:20;width:max-content;max-width:90%}
+[hidden]{display:none!important}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:0 6px}nav button{padding:8px 4px 10px;font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="shell"><span class="logo">TM</span><h1>Inglês para SAP<small>Olá, David! Vamos praticar?</small></h1><label class="slow"><input type="checkbox" id="slow"> Áudio devagar</label></div>
+<nav aria-label="Abas"><button data-go="flashcards">Flashcards</button><button data-go="homework">Homework</button><button data-go="caminho">Caminho do David</button><button data-go="trabalho">Vamos falar do seu trabalho?</button><button data-go="dicionario">Dicionário</button></nav></div></header>
+<main class="wrap"><div id="view"></div><p style="margin-top:30px"><button class="back" id="reset">Apagar meu progresso</button></p></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const DATA = {"name": "David", "cats": {"present": {"en": "Simple Present Verbs", "pt": "Verbos no presente", "icon": "▶️"}, "phrasal": {"en": "Phrasal Verbs", "pt": "Verbos frasais do dia a dia", "icon": "⚙️"}, "past": {"en": "Simple Past Verbs", "pt": "Verbos no passado", "icon": "⏪"}, "structures": {"en": "English Structures", "pt": "Estruturas (there is / there are)", "icon": "🧩"}, "modal": {"en": "Modal Verbs", "pt": "Verbos modais", "icon": "🔑"}}, "cards": [{"c": "present", "w": "Wake up", "t": "Acordar", "ex": "I wake up at six.", "tip": "Na verdade é phrasal verb, mas no presente: he/she wakes up.", "s": "I wake up early on weekdays.", "sp": "Eu acordo cedo nos dias de semana."}, {"c": "present", "w": "Work", "t": "Trabalhar", "ex": "I work every day.", "tip": "Para he/she/it, acrescente -s: she works.", "s": "I work in an office.", "sp": "Eu trabalho em um escritório."}, {"c": "present", "w": "Study", "t": "Estudar", "ex": "I study English.", "tip": "Com he/she/it: studies (y vira ies).", "s": "She studies at night.", "sp": "Ela estuda à noite."}, {"c": "present", "w": "Live", "t": "Morar / viver", "ex": "I live here.", "tip": "Para cidade use 'live in'.", "s": "We live in Santa Catarina.", "sp": "Nós moramos em Santa Catarina."}, {"c": "present", "w": "Eat", "t": "Comer", "ex": "I eat breakfast.", "tip": "Não leva 'to'. Passado: ate.", "s": "They eat lunch at noon.", "sp": "Eles almoçam ao meio-dia."}, {"c": "present", "w": "Drink", "t": "Beber", "ex": "I drink water.", "tip": "Passado: drank.", "s": "He drinks coffee in the morning.", "sp": "Ele bebe café de manhã."}, {"c": "present", "w": "Like", "t": "Gostar", "ex": "I like pizza.", "tip": "Com he/she/it: likes.", "s": "She likes music.", "sp": "Ela gosta de música."}, {"c": "present", "w": "Go", "t": "Ir", "ex": "I go to school.", "tip": "Com he/she/it vira 'goes'. Passado: went.", "s": "We go to the park on Sundays.", "sp": "Nós vamos ao parque aos domingos."}, {"c": "present", "w": "Have", "t": "Ter", "ex": "I have a car.", "tip": "Com he/she/it vira 'has'.", "s": "She has two brothers.", "sp": "Ela tem dois irmãos."}, {"c": "present", "w": "Play", "t": "Jogar / brincar / tocar", "ex": "I play soccer.", "tip": "Serve para esportes, jogos e instrumentos.", "s": "He plays guitar on Fridays.", "sp": "Ele toca violão às sextas."}, {"c": "present", "w": "Watch", "t": "Assistir", "ex": "I watch TV.", "tip": "Termina em 'ch', então vira watches com he/she/it.", "s": "She watches a series at night.", "sp": "Ela assiste a uma série à noite."}, {"c": "present", "w": "Cook", "t": "Cozinhar", "ex": "I cook dinner.", "tip": "Também é substantivo: cozinheiro(a).", "s": "My father cooks on Sundays.", "sp": "Meu pai cozinha aos domingos."}, {"c": "present", "w": "Read", "t": "Ler", "ex": "I read books.", "tip": "Pronúncia no presente: 'rid'. No passado escreve igual, mas fala 'red'.", "s": "He reads the news every morning.", "sp": "Ele lê as notícias toda manhã."}, {"c": "present", "w": "Speak", "t": "Falar", "ex": "I speak English.", "tip": "Para idiomas use 'speak'. Passado: spoke.", "s": "She speaks Spanish and English.", "sp": "Ela fala espanhol e inglês."}, {"c": "present", "w": "Need", "t": "Precisar", "ex": "I need help.", "tip": "Com he/she/it: needs. Depois pode vir 'to' + verbo.", "s": "We need more time.", "sp": "Nós precisamos de mais tempo."}, {"c": "present", "w": "Want", "t": "Querer", "ex": "I want coffee.", "tip": "'Want to' + verbo = querer fazer algo.", "s": "They want a new car.", "sp": "Eles querem um carro novo."}, {"c": "present", "w": "Start", "t": "Começar", "ex": "The class starts at eight.", "tip": "Para horários e aulas: starts at...", "s": "The meeting starts at nine.", "sp": "A reunião começa às nove."}, {"c": "present", "w": "Finish", "t": "Terminar", "ex": "I finish work at six.", "tip": "Com he/she/it: finishes.", "s": "She finishes school at noon.", "sp": "Ela termina a escola ao meio-dia."}, {"c": "phrasal", "w": "Get up", "t": "Levantar-se", "ex": "I get up at six.", "tip": "Levantar da cama. 'Wake up' é acordar.", "s": "I get up early every day.", "sp": "Eu me levanto cedo todo dia."}, {"c": "phrasal", "w": "Turn on", "t": "Ligar (aparelho)", "ex": "Turn on the light.", "tip": "Contrário: turn off.", "s": "Please turn on the TV.", "sp": "Por favor, ligue a TV."}, {"c": "phrasal", "w": "Turn off", "t": "Desligar", "ex": "Turn off the phone.", "tip": "Serve para luz, TV, celular e motor.", "s": "Turn off the light when you leave.", "sp": "Desligue a luz quando sair."}, {"c": "phrasal", "w": "Look for", "t": "Procurar", "ex": "I look for my keys.", "tip": "'Look' = olhar, mas 'look for' = procurar.", "s": "I am looking for my wallet.", "sp": "Estou procurando minha carteira."}, {"c": "phrasal", "w": "Come back", "t": "Voltar", "ex": "I come back at five.", "tip": "Voltar para um lugar.", "s": "He comes back home at night.", "sp": "Ele volta para casa à noite."}, {"c": "phrasal", "w": "Pick up", "t": "Pegar / buscar", "ex": "Pick up the kids.", "tip": "Pegar algo do chão ou buscar alguém.", "s": "I pick up my son at school.", "sp": "Eu busco meu filho na escola."}, {"c": "phrasal", "w": "Give up", "t": "Desistir", "ex": "Don't give up.", "tip": "Muito usado para motivar: don't give up!", "s": "Never give up on your dreams.", "sp": "Nunca desista dos seus sonhos."}, {"c": "phrasal", "w": "Sit down", "t": "Sentar-se", "ex": "Sit down, please.", "tip": "Contrário: stand up.", "s": "Please sit down and relax.", "sp": "Por favor, sente-se e relaxe."}, {"c": "phrasal", "w": "Find out", "t": "Descobrir", "ex": "Find out the truth.", "tip": "Descobrir uma informação.", "s": "I want to find out the price.", "sp": "Quero descobrir o preço."}, {"c": "phrasal", "w": "Wake up", "t": "Acordar", "ex": "Wake up!", "tip": "Abrir os olhos. Diferente de 'get up' (sair da cama).", "s": "I wake up at six every day.", "sp": "Eu acordo às seis todo dia."}, {"c": "past", "w": "Went", "t": "Foi / fui", "ex": "I went to the park.", "tip": "Passado irregular de go. Não existe 'goed'.", "s": "We went to the beach yesterday.", "sp": "Nós fomos à praia ontem."}, {"c": "past", "w": "Ate", "t": "Comeu / comi", "ex": "I ate pizza.", "tip": "Passado de eat. Pronúncia: 'eit'.", "s": "He ate lunch at home.", "sp": "Ele almoçou em casa."}, {"c": "past", "w": "Saw", "t": "Viu / vi", "ex": "I saw a movie.", "tip": "Passado de see.", "s": "She saw her friend yesterday.", "sp": "Ela viu a amiga ontem."}, {"c": "past", "w": "Had", "t": "Teve / tive", "ex": "I had a good day.", "tip": "Passado de have.", "s": "They had a big party.", "sp": "Eles tiveram uma grande festa."}, {"c": "past", "w": "Studied", "t": "Estudou / estudei", "ex": "I studied last night.", "tip": "Regular: y vira ied.", "s": "We studied English yesterday.", "sp": "Nós estudamos inglês ontem."}, {"c": "past", "w": "Worked", "t": "Trabalhou / trabalhei", "ex": "I worked on Saturday.", "tip": "Verbo regular: acrescente -ed.", "s": "He worked all day.", "sp": "Ele trabalhou o dia todo."}, {"c": "past", "w": "Played", "t": "Jogou / brincou / tocou", "ex": "I played soccer.", "tip": "Regular: play + ed.", "s": "The kids played in the yard.", "sp": "As crianças brincaram no quintal."}, {"c": "past", "w": "Bought", "t": "Comprou / comprei", "ex": "I bought a book.", "tip": "Passado de buy. Pronúncia: 'bót'.", "s": "She bought a new phone.", "sp": "Ela comprou um celular novo."}, {"c": "past", "w": "Did", "t": "Fez / fiz", "ex": "I did my homework.", "tip": "Passado de do. Também é auxiliar das perguntas no passado.", "s": "He did the dishes after dinner.", "sp": "Ele lavou a louça depois do jantar."}, {"c": "past", "w": "Came", "t": "Veio / vim", "ex": "I came here by bus.", "tip": "Passado irregular de come.", "s": "She came home late.", "sp": "Ela chegou em casa tarde."}, {"c": "structures", "w": "There is", "t": "Há / existe (singular)", "ex": "There is a book on the table.", "tip": "Use com singular ou incontável.", "s": "There is a bank near my house.", "sp": "Há um banco perto da minha casa."}, {"c": "structures", "w": "There are", "t": "Há / existem (plural)", "ex": "There are two books.", "tip": "Use com plural.", "s": "There are five students in the class.", "sp": "Há cinco alunos na sala."}, {"c": "structures", "w": "There isn't", "t": "Não há (singular)", "ex": "There isn't a bus.", "tip": "Negativa de there is.", "s": "There isn't a park here.", "sp": "Não há um parque aqui."}, {"c": "structures", "w": "There aren't", "t": "Não há (plural)", "ex": "There aren't any chairs.", "tip": "Negativa no plural, combine com 'any'.", "s": "There aren't any shops on this street.", "sp": "Não há lojas nesta rua."}, {"c": "structures", "w": "Is there...?", "t": "Existe...? / Há...?", "ex": "Is there a bank here?", "tip": "Na pergunta, 'is' vem antes de 'there'.", "s": "Is there a bathroom here?", "sp": "Há um banheiro aqui?"}, {"c": "structures", "w": "Are there...?", "t": "Existem...? / Há...?", "ex": "Are there any seats?", "tip": "Pergunta no plural, use 'any'.", "s": "Are there any questions?", "sp": "Há alguma pergunta?"}, {"c": "modal", "w": "Can", "t": "Poder / conseguir", "ex": "I can swim.", "tip": "Habilidade ou permissão. Sem 'to' e sem -s: she can swim.", "s": "I can speak a little English.", "sp": "Eu consigo falar um pouco de inglês."}, {"c": "modal", "w": "Can't", "t": "Não poder / não conseguir", "ex": "I can't come today.", "tip": "Forma negativa de can. Pronúncia 'kent' (americano).", "s": "I can't find my keys.", "sp": "Não consigo encontrar minhas chaves."}, {"c": "modal", "w": "Could", "t": "Poderia / conseguia", "ex": "Could you help me?", "tip": "Pedido educado ou habilidade no passado.", "s": "Could you open the window, please?", "sp": "Você poderia abrir a janela, por favor?"}, {"c": "modal", "w": "Should", "t": "Deveria", "ex": "You should rest.", "tip": "Para conselhos. Mais suave que 'must'.", "s": "You should drink more water.", "sp": "Você deveria beber mais água."}, {"c": "modal", "w": "Shouldn't", "t": "Não deveria", "ex": "You shouldn't be late.", "tip": "Aconselha a não fazer algo.", "s": "You shouldn't eat so much sugar.", "sp": "Você não deveria comer tanto açúcar."}, {"c": "modal", "w": "Can I...?", "t": "Posso...?", "ex": "Can I sit here?", "tip": "Pedido de permissão. Mais formal: 'May I...?'.", "s": "Can I use your phone?", "sp": "Posso usar seu telefone?"}, {"c": "modal", "w": "Could I...?", "t": "Poderia...? (educado)", "ex": "Could I ask a question?", "tip": "Mais educado que 'Can I'.", "s": "Could I have some water, please?", "sp": "Poderia me dar um pouco de água, por favor?"}]};
+
+/* c|w|t|example|tip|sentence|sentence PT */
+const SAPV = `
+Improve|Melhorar / Aprimorar|We improve the routes.|Improvement = melhoria.|We need to improve the freight process.|Precisamos melhorar o processo de frete.
+Develop|Desenvolver|I develop reports.|Developer = desenvolvedor. Passado: developed.|The team will develop a new interface.|O time vai desenvolver uma nova interface.
+Set up|Definir / Configurar|I set up the profile.|Set up = configurar. O passado é igual: set up.|Can you set up the planning strategy?|Você pode configurar a estratégia de planejamento?
+Assign|Atribuir|Assign a carrier.|Assign X to Y = atribuir X a Y. O g é mudo: 'assáin'.|Please assign a driver to the freight order.|Por favor, atribua um motorista à ordem de frete.
+Plan|Planejar|I plan the loads.|Passado dobra o n: planned.|We plan the freight units in the Cockpit.|Planejamos as unidades de frete no Cockpit.
+Consolidate|Consolidar|Consolidate the deliveries.|Juntar várias remessas em um transporte.|We can consolidate three deliveries into one order.|Podemos consolidar três remessas em uma ordem.
+Dispatch|Despachar / Enviar|Dispatch the order.|He/she: dispatches.|The planner dispatches the freight order.|O planejador despacha a ordem de frete.
+Track|Rastrear / Monitorar|Track the shipment.|Tracking number = código de rastreio.|You can track the truck in the system.|Você pode rastrear o caminhão no sistema.
+Calculate|Calcular|Calculate the charges.|Charge calculation = cálculo de encargos.|The system calculates the freight costs.|O sistema calcula os custos de frete.
+Settle|Liquidar|Settle the freight.|Settlement = liquidação.|Finance can settle the order now.|O financeiro pode liquidar a ordem agora.
+Tender|Ofertar / Subcontratar|Tender the load.|Tendering = processo de cotação com transportadoras.|We tender the load to three carriers.|Ofertamos a carga para três transportadoras.
+Trigger|Disparar / Acionar|This triggers an email.|Trigger também é gatilho.|The status change triggers an output.|A mudança de status dispara uma saída.
+Integrate|Integrar|Integrate TM with EWM.|Integrate X with Y.|We integrate SAP TM with the ERP system.|Integramos o SAP TM com o ERP.
+Update|Atualizar|Update the master data.|Também é substantivo: an update.|Please update the delivery date.|Por favor, atualize a data de entrega.
+Map|Mapear|Map the fields.|Passado dobra o p: mapped.|I need to map the business scenario.|Preciso mapear o cenário de negócio.
+Validate|Validar|Validate the data.|Validation = validação.|The key user will validate the rates.|O usuário-chave vai validar as tarifas.
+Schedule|Agendar / Programar|Schedule a pickup.|Americano: 'skédjul'. Britânico: 'shédjul'.|Let's schedule the job for tonight.|Vamos agendar o job para hoje à noite.
+Customize|Customizar / Parametrizar|Customize the system.|Customizing = parametrização na SPRO.|We customize the settings in SPRO.|Parametrizamos as configurações na SPRO.
+Execute|Executar|Execute the job.|Execution = execução.|The carrier will execute the transport.|A transportadora vai executar o transporte.
+Maintain|Manter / Cadastrar|Maintain the rate table.|Maintenance = manutenção.|I maintain the rate tables every month.|Eu mantenho as tabelas de tarifas todo mês.`;
+const WORKV = `
+Check|Verificar / Conferir|Check the log.|Double-check = conferir duas vezes.|Can you check the error message?|Você pode verificar a mensagem de erro?
+Send|Enviar|Send the file.|Passado: sent.|I will send you the screenshot.|Vou te enviar o print.
+Create|Criar|Create a freight order.|Pronúncia: 'cri-êit'.|I need to create a new freight order.|Preciso criar uma nova ordem de frete.
+Approve|Aprovar|Approve the cost.|Approval = aprovação.|The manager has to approve the settlement.|O gerente precisa aprovar a liquidação.
+Release|Liberar|Release the order.|Release também é uma versão nova do sistema.|Please release the order for execution.|Por favor, libere a ordem para execução.
+Cancel|Cancelar|Cancel the booking.|Passado: canceled (EUA).|The customer wants to cancel the delivery.|O cliente quer cancelar a entrega.
+Confirm|Confirmar|Confirm the date.|Confirmation = confirmação.|Did the carrier confirm the pickup?|A transportadora confirmou a coleta?
+Load|Carregar|Load the truck.|Contrário: unload.|They load the truck at eight.|Eles carregam o caminhão às oito.
+Deliver|Entregar|Deliver the goods.|Delivery = entrega / remessa.|We deliver the goods on Friday.|Entregamos a mercadoria na sexta.
+Ship|Expedir / Enviar carga|Ship the products.|Shipment = embarque. Passado: shipped.|They ship products to Chile.|Eles enviam produtos para o Chile.
+Receive|Receber|Receive the goods.|Regra: ei depois de c.|Did you receive my email?|Você recebeu meu e-mail?
+Fix|Corrigir / Consertar|Fix the bug.|He/she: fixes.|The developer will fix the bug today.|O desenvolvedor vai corrigir o erro hoje.
+Test|Testar|Test the scenario.|UAT = User Acceptance Test.|Let's test this scenario in the quality system.|Vamos testar esse cenário no ambiente de qualidade.
+Attach|Anexar|Attach the document.|Attachment = anexo.|I will attach the spec to the ticket.|Vou anexar a especificação ao chamado.
+Review|Revisar / Analisar|Review the design.|Não confunda com view = visualizar.|We need to review the functional spec.|Precisamos revisar a especificação funcional.
+Raise|Abrir (chamado) / Levantar|Raise a ticket.|Raise a ticket = abrir um chamado.|Please raise a ticket for this issue.|Por favor, abra um chamado para esse problema.`;
+const SAPT = `
+Freight Unit|Unidade de Frete (FU)|Smallest unit to be transported.
+Freight Order|Ordem de Frete (FO)|Execution document for land transportation.
+Freight Booking|Reserva de Frete (FB)|Order for ocean or air transportation.
+Order Unit|Unidade de Pedido|Unit of measure in the order.
+Transportation Order|Ordem de Transporte|General term for freight orders and bookings.
+Carrier|Transportadora|The partner that executes the transport.
+Vendor|Fornecedor|The business partner that sells a service.
+Shipper|Expedidor|Who sends the goods.
+Consignee|Destinatário|Who receives the goods.
+Rate Table|Tabela de Tarifas|Price matrix for freight calculation.
+Freight Settlement Document|Documento de Liquidação de Frete|Transfers costs to finance.
+Transportation Lane|Rota / Corredor de Transporte|Relationship between origin and destination.
+Master Data|Dados Mestres|Base records like locations and partners.
+Delivery|Remessa / Entrega|Logistics document from the ERP.
+Charge Calculation|Cálculo de Encargos|Determines the total freight value.
+Subcontracting|Subcontratação|Sending the order for the carrier to accept.
+Transportation Cockpit|Cockpit de Transporte|Main screen for planning loads.
+Bill of Lading|Conhecimento de Transporte|Legal shipping document issued by the carrier.
+Incoterm|Termo internacional de comércio|Defines responsibilities and costs.
+Proof of Delivery|Comprovante de Entrega|Confirms the cargo was delivered.
+Package Building|Montagem de Embalagens|Calculates boxes and pallets.
+Freight Order Type|Tipo de Ordem de Frete|Configuration that defines the order behavior.
+Freight Agreement|Acordo de Frete|Contract with the carrier, with rate tables.
+Resource|Recurso (Veículo / Equipamento)|A truck, trailer or container.`;
+const rows = s => s.trim().split('\n').map(l => l.split('|'));
+Object.assign(DATA.cats, {sapv:{en:"SAP TM Verbs",pt:"Os 20 verbos do dicionário SAP",icon:"🚚"}, work:{en:"Work Verbs",pt:"Verbos do dia a dia no trabalho",icon:"💼"}, sapt:{en:"SAP TM Terms",pt:"Termos de logística",icon:"📦"}});
+const mkv = c => ([w,t,ex,tip,s,sp]) => ({c,w,t,ex,tip,s,sp});
+DATA.cards = [...rows(SAPV).map(mkv('sapv')), ...rows(WORKV).map(mkv('work')),
+  ...rows(SAPT).map(([w,t,d]) => ({c:'sapt',w,t,ex:d,tip:'Termo do dicionário SAP TM. Treine junto com a definição em inglês.',s:d,sp:'Definição de: '+t})),
+  ...DATA.cards];
+
+/* [pergunta, certa, errada, errada, dica, tradução, opçõesEmPortuguês] */
+const WEEKS = [
+{id:'dec14', label:'Dec 14', life:[
+["What time do you usually ___ up?","wake","wakes","waking","Com 'do you', o verbo fica na forma base.","Que horas você costuma acordar?"],
+["She ___ coffee every morning.","drinks","drink","drinking","He / she / it pede -s.","Ela toma café toda manhã."],
+["___ you like pizza?","Do","Does","Are","Pergunta no presente com 'you'.","Você gosta de pizza?"],
+["There ___ a supermarket near my house.","is","are","have","'a supermarket' é singular.","Há um mercado perto da minha casa."],
+["What's the weather like today?","It's sunny and hot.","I like the weather.","It's Monday.","A pergunta é sobre o clima.","Como está o tempo hoje?"],
+["How are you?","I'm fine, thanks.","I'm 30 years old.","I'm from Brazil.","É um cumprimento.","Como você está?"],
+["I go to work ___ bus.","by","with","in","Meios de transporte: by car, by bus.","Vou trabalhar de ônibus."],
+["My birthday is ___ May.","in","on","at","Meses usam 'in'.","Meu aniversário é em maio."]],
+work:[
+["What does ‘assign’ mean?","Atribuir","Assinar","Agendar","Assinar é ‘sign’. Aqui há um 'as' na frente.","Exemplo: assign a carrier",1],
+["We need to ___ a carrier to the freight order.","assign","track","settle","Vincular uma transportadora à ordem.","Precisamos atribuir uma transportadora à ordem de frete."],
+["The system will ___ the freight costs automatically.","calculate","dispatch","map","Custos = cálculo.","O sistema vai calcular os custos de frete."],
+["Which verb means ‘rastrear’?","Track","Trigger","Tender","Pense em 'tracking number'."],
+["Please ___ the delivery date in the system.","update","improve","consolidate","Mudar uma data = atualizar.","Por favor, atualize a data de entrega."],
+["We can ___ three deliveries into one freight order.","consolidate","validate","execute","Juntar várias em uma.","Podemos consolidar três remessas."],
+["A Freight Order (FO) is used for…","land transportation","ocean transportation","financial posting only","Ocean e air usam Freight Booking.","Para que serve a FO?"],
+["Who executes the transport?","The carrier","The consignee","The key user","Consignee é quem recebe.","Quem executa o transporte?"]]},
+{id:'dec21', label:'Dec 21', life:[
+["Yesterday I ___ to the beach.","went","go","goed","Passado irregular de go.","Ontem fui à praia."],
+["Did you ___ lunch at home?","have","had","has","Depois de 'did', o verbo volta à forma base.","Você almoçou em casa?"],
+["What are you doing for Christmas?","I'm visiting my family.","I visited my family.","I visit yesterday.","Plano futuro pode usar present continuous.","O que você vai fazer no Natal?"],
+["There ___ many people at the mall last Saturday.","were","was","are","Passado + plural.","Havia muitas pessoas no shopping."],
+["How much ___ this shirt?","is","are","does","'this shirt' é singular.","Quanto custa esta camisa?"],
+["It's raining. Take an ___.","umbrella","sunglasses","sandals","É para não se molhar.","Está chovendo."],
+["I ___ swim, but I can't surf.","can","must","should","Habilidade.","Eu sei nadar, mas não surfar."],
+["This house is ___ than mine.","bigger","big","biggest","Comparação entre dois usa -er.","Esta casa é maior que a minha."]],
+work:[
+["The planner will ___ the freight order to the carrier.","dispatch","customize","maintain","Liberar e enviar para execução.","O planejador vai despachar a ordem."],
+["‘Settle the freight costs’ means…","Liquidar os custos de frete","Calcular a rota","Cancelar o frete","É o passo que manda o custo para o financeiro.","",1],
+["We ___ the load so carriers can send quotes.","tender","track","schedule","Ofertar a carga para cotação.","Ofertamos a carga para cotação."],
+["Where do you plan and build loads?","In the Transportation Cockpit","In the Proof of Delivery","In the Incoterm","É a tela principal de planejamento.","Onde você planeja cargas?"],
+["I ___ the settings in SPRO yesterday.","customized","customize","customizing","'yesterday' pede passado.","Parametrizei ontem na SPRO."],
+["Could you ___ if the master data is consistent?","validate","trigger","ship","Checar consistência.","Você poderia validar os dados mestres?"],
+["The rate tables are inside the freight ___.","agreement","unit","lane","É o contrato com a transportadora.","As tabelas de tarifas estão no acordo de frete."],
+["PoD means…","Proof of Delivery","Plan of Dispatch","Price of Delivery","Comprovante de entrega."]]},
+{id:'dec28', label:'Dec 28', life:[
+["What ___ you going to do on New Year's Eve?","are","do","will","Estrutura: be going to.","O que você vai fazer na virada?"],
+["I think it ___ be a great year.","will","is","going","Previsão ou opinião usa will.","Acho que será um ótimo ano."],
+["Have you ever ___ to another country?","been","went","be","Present perfect usa o particípio.","Você já esteve em outro país?"],
+["You ___ drink more water. It's very hot.","should","can't","would","Conselho.","Você deveria beber mais água."],
+["How do you celebrate New Year?","We have dinner with the family.","We are fine, thank you.","It is on December 31.","'How' pergunta o modo.","Como vocês comemoram?"],
+["There aren't ___ eggs in the fridge.","any","some","much","Negativa com plural.","Não há ovos na geladeira."],
+["I have lived here ___ 2020.","since","for","from","Ponto de início = since.","Moro aqui desde 2020."],
+["Happy New Year! — ___","Same to you!","You're welcome.","Never mind.","É como dizer 'para você também'.","Feliz Ano Novo!"]],
+work:[
+["The status change will ___ an email to the carrier.","trigger","settle","plan","Iniciar algo automático.","A mudança de status vai disparar um e-mail."],
+["We have to ___ SAP TM with EWM.","integrate","dispatch","track","Conectar dois sistemas.","Temos que integrar o TM com o EWM."],
+["Which sentence is correct in a daily meeting?","Yesterday I tested the interface.","Yesterday I test the interface.","Yesterday I am testing the interface.","'Yesterday' = simple past.","Qual frase está certa na daily?"],
+["I ___ the rate table. It is ready for testing.","have updated","am update","has updated","I + have + particípio.","Atualizei a tabela. Está pronta para teste."],
+["‘Maintain master data’ means…","Manter / cadastrar dados mestres","Apagar dados mestres","Exportar dados mestres","Pense em manutenção.","",1],
+["Can we ___ a meeting for Monday?","schedule","execute","consolidate","Marcar na agenda.","Podemos agendar uma reunião?"],
+["The goods are received by the…","consignee","shipper","carrier","Destinatário.","Quem recebe a mercadoria?"],
+["We need to ___ the fields between TM and the external system.","map","tender","load","Relacionar campos de entrada e saída.","Precisamos mapear os campos."]]}
+];
+
+/* T(título, inglês, ícone, explicação, exemplos "en = pt", macetes, exercícios [pergunta, certa, errada, errada, dica]) */
+const PATH = [];
+const T = (t,en,ic,intro,ex,tips,q) => PATH.push({t,en,ic,intro,ex:ex.map(e=>e.split(' = ')),tips,q});
+T("Quem é você","Introducing yourself","👋","Perguntas básicas para se identificar.",
+["What's your name? My name is David. = Qual é o seu nome? Meu nome é David.","Where are you from? I'm from Brazil. = De onde você é? Sou do Brasil.","What do you do? I'm an SAP consultant. = O que você faz? Sou consultor SAP.","How old are you? I'm thirty. = Quantos anos você tem? Tenho trinta.","Where do you live? I live in Santa Catarina. = Onde você mora? Moro em Santa Catarina."],
+["Idade usa 'to be': I am 30 (nunca I have 30).","'What do you do?' pergunta a profissão.","Antes de profissão use a/an: I'm a consultant."],
+[["What's your name?","My name is David.","I'm from Brazil.","I'm fine.","Name = nome."],["Where are you from?","I'm from Brazil.","I'm at home.","I'm David.","From indica origem."],["What do you do?","I'm a consultant.","I'm doing well.","I do it.","É sobre trabalho."],["How old are you?","I'm thirty years old.","I have thirty years.","I'm thirty years.","Idade usa o verbo to be."],["Nice to meet you.","Nice to meet you too.","I'm meeting.","You're welcome.","Devolva o cumprimento com 'too'."]]);
+T("Alfabeto e soletrar","Spelling","🔤","Soletrar nomes, e-mails e códigos de transação.",
+["How do you spell your name? D-A-V-I-D. = Como se soletra seu nome?","My email is david at company dot com. = Meu e-mail é david arroba company ponto com.","Can you repeat that, please? = Pode repetir, por favor?","The code is V, I, zero, one. = O código é V, I, zero, um."],
+["E soa 'i', I soa 'ai', A soa 'êi'.","G é 'dji' e J é 'djêi'.","@ = at, ponto = dot, _ = underscore."],
+[["How do you say ‘@’ in an email?","at","a","arroba","É uma palavra de duas letras."],["How do you say ‘.’ in an email?","dot","point final","period at","Como em 'dot com'."],["How do you ___ your surname?","spell","speak","say letter","Soletrar."],["The letter ‘E’ sounds like the letter name in…","see","say","sigh","Rima com 'i'."],["Sorry, can you ___ that, please?","repeat","return","remember","Dizer de novo."]]);
+T("Números e preços","Numbers and prices","🔢","Números, valores, telefones e quantidades.",
+["The price is twenty-five dollars. = O preço é vinte e cinco dólares.","We have one hundred freight units. = Temos cem unidades de frete.","My phone number is five five five, oh one two. = Meu telefone é 555-012.","The truck carries fifteen tons. = O caminhão carrega quinze toneladas."],
+["13 thirTEEN (força no fim) x 30 THIRty (força no começo).","Em inglês o decimal usa ponto: 2.5 = two point five.","No telefone, zero pode ser 'oh'."],
+[["15 is…","fifteen","fifty","five teen","Termina em -teen."],["40 is…","forty","fourty","fourteen","Perde o ‘u’."],["1,200 is…","one thousand two hundred","one point two hundred","twelve thousand","A vírgula separa milhar."],["How ___ is this freight?","much","many","long price","Preço usa 'much'."],["2.5 tons is read…","two point five tons","two comma five tons","twenty-five tons","Decimal = point."]]);
+T("Datas e horas","Dates and time","🕒","Dias da semana, meses, datas e horários.",
+["What time is it? It's half past two. = Que horas são? São duas e meia.","The meeting is on Monday at nine. = A reunião é segunda às nove.","Today is December the twenty-eighth. = Hoje é 28 de dezembro.","The pickup is in January. = A coleta é em janeiro."],
+["ON dias e datas, IN meses e anos, AT horas.","a quarter past = e quinze; a quarter to = quinze para.","a.m. de manhã, p.m. de tarde e noite."],
+[["The meeting is ___ Monday.","on","in","at","Dia da semana."],["The call starts ___ 3 p.m.","at","on","in","Hora exata."],["9:15 is…","a quarter past nine","a quarter to nine","nine and half","Past = depois."],["Which day comes after Tuesday?","Wednesday","Thursday","Monday","O ‘d’ é quase mudo."],["The project ends ___ March.","in","on","at","Mês."]]);
+T("Verbo To Be","Verb to be","🟦","Ser e estar: am, is, are.",
+["I am a consultant. = Eu sou consultor.","The order is ready. = A ordem está pronta.","They are in a meeting. = Eles estão em reunião.","Are you busy? = Você está ocupado?","It isn't correct. = Não está correto."],
+["I am, he/she/it is, we/you/they are.","Pergunta: inverta. You are -> Are you?","Negativa: acrescente not."],
+[["I ___ a SAP consultant.","am","is","are","Com I só existe uma forma."],["The truck ___ late.","is","are","am","The truck = it."],["___ the carriers ready?","Are","Is","Am","Carriers é plural."],["She ___ not at the office.","is","are","be","She = terceira pessoa."],["We ___ in a meeting now.","are","is","am","We pede a forma de plural."]]);
+T("Pronomes e posse","Pronouns and possessives","🙋","I, you, he… e my, your, his…",
+["This is my laptop. = Este é meu notebook.","Her name is Ana. = O nome dela é Ana.","Can you help me? = Você pode me ajudar?","Send them the file. = Envie o arquivo para eles."],
+["Sujeito: I, he, she, we, they. Objeto: me, him, her, us, them.","his = dele, her = dela, their = deles.","Its (dele, coisa) não tem apóstrofo. It's = it is."],
+[["Ana is new. ___ is from Chile.","She","Her","Hers","Sujeito feminino."],["Please send ___ the report.","me","I","my","Depois do verbo vem o objeto."],["The clients and ___ team agree.","their","they","them","Posse no plural."],["David has a car. ___ car is blue.","His","Her","He","Posse masculina."],["The system has ___ own rules.","its","it's","it","Posse de coisa, sem apóstrofo."]]);
+T("Artigos e plural","A, an, the and plurals","📎","Quando usar a, an, the e como fazer plural.",
+["I have a meeting. = Tenho uma reunião.","It is an error. = É um erro.","Open the order. = Abra a ordem (aquela específica).","Two deliveries and three boxes. = Duas remessas e três caixas."],
+["'an' antes de SOM de vogal: an hour, an error.","Consoante + y vira -ies: delivery, deliveries.","s, x, ch, sh recebem -es: boxes."],
+[["It is ___ error message.","an","a","the two","'error' começa com som de vogal."],["We waited for ___ hour.","an","a","some","O h de hour é mudo."],["The plural of ‘delivery’ is…","deliveries","deliverys","deliveryes","Consoante + y."],["The plural of ‘box’ is…","boxes","boxs","boxies","Termina em x."],["Open ___ freight order 4500.","the","a","an","Uma ordem específica."]]);
+T("This, that, these","Demonstratives","👉","Apontar coisas perto e longe.",
+["This screen is new. = Esta tela é nova.","That truck is late. = Aquele caminhão está atrasado.","These orders are open. = Estas ordens estão abertas.","Those files are old. = Aqueles arquivos são antigos."],
+["this/these = perto; that/those = longe.","this/that = singular; these/those = plural.","'these' tem i longo: 'díz'. 'this' é curto."],
+[["___ orders here are open.","These","This","That","Plural e perto."],["___ truck over there is ours.","That","This","These","Singular e longe."],["Is ___ your pen here?","this","those","these","Singular e perto."],["___ boxes over there are empty.","Those","These","That","Plural e longe."],["The plural of ‘this’ is…","these","those","thats","Continua perto."]]);
+T("There is / there are","There is, there are","🧩","Dizer que há ou existe.",
+["There is a problem in the order. = Há um problema na ordem.","There are two carriers. = Há duas transportadoras.","Is there a deadline? = Existe um prazo?","There aren't any errors. = Não há erros."],
+["Singular: there is. Plural: there are.","Pergunta: Is there...? / Are there...?","Passado: there was / there were."],
+[["There ___ three open tickets.","are","is","has","Plural."],["There ___ a new message.","is","are","have","Singular."],["___ there any delays?","Are","Is","Do","Delays é plural."],["There ___ a problem yesterday.","was","were","is","Passado singular."],["There aren't ___ trucks available.","any","some","a","Negativa."]]);
+T("Preposições","Prepositions","📍","in, on, at e posições.",
+["The file is in the folder. = O arquivo está na pasta.","The button is on the screen. = O botão está na tela.","I'm at work. = Estou no trabalho.","The warehouse is next to the factory. = O armazém fica ao lado da fábrica."],
+["in = dentro; on = sobre; at = ponto.","from ... to = de ... até.","between = entre, under = embaixo."],
+[["The goods are ___ the warehouse.","in","on","at to","Dentro."],["Click ___ the green button.","on","in","at","Superfície."],["We ship from Joinville ___ Curitiba.","to","at","on","Destino."],["The lane is ___ origin and destination.","between","under","next","Entre dois."],["He is ___ home today.","at","in the","on","Expressão fixa."]]);
+T("Present Simple","Simple present","▶️","Rotinas e fatos.",
+["I work with SAP TM. = Trabalho com SAP TM.","She checks the orders every day. = Ela confere as ordens todo dia.","Do you use the Cockpit? = Você usa o Cockpit?","The system doesn't calculate it. = O sistema não calcula isso."],
+["He/she/it ganha -s: works.","Perguntas com do/does; verbo volta à base.","Negativa: don't / doesn't + verbo base."],
+[["He ___ the freight orders.","plans","plan","planning","He pede -s."],["___ she work here?","Does","Do","Is","She."],["They ___ use that transaction.","don't","doesn't","aren't","They."],["The system ___ costs every night.","calculates","calculate","is calculate","The system = it."],["Does the carrier ___ the load?","accept","accepts","accepted","Depois de does, forma base."]]);
+T("Frequência","Adverbs of frequency","🔁","always, usually, often, sometimes, never.",
+["I always save my changes. = Sempre salvo minhas alterações.","We usually meet on Mondays. = Geralmente nos reunimos às segundas.","The job sometimes fails. = O job às vezes falha.","He is never late. = Ele nunca se atrasa."],
+["Vem antes do verbo principal: I always check.","Vem depois do to be: He is always here.","never já é negativo: não use don't junto."],
+[["Choose the correct order.","I always check the log.","I check always the log.","Always I check the log.","Antes do verbo."],["She is ___ on time.","always","always is","the always","Depois do to be."],["‘Às vezes’ is…","sometimes","some time","always","Uma palavra só."],["He ___ drinks coffee. He hates it.","never","always","usually","Ele odeia."],["How ___ do you have meetings?","often","many","time","Pergunta de frequência."]]);
+T("Perguntas com Wh","Wh- questions","❓","what, where, when, who, why, how.",
+["When is the deadline? = Quando é o prazo?","Who created this order? = Quem criou esta ordem?","Why did the job fail? = Por que o job falhou?","How long does it take? = Quanto tempo leva?"],
+["who = quem, which = qual (entre opções).","how long = duração, how many = quantidade.","why pergunta, because responde."],
+[["___ is the deadline? Friday.","When","Where","Who","Resposta é um tempo."],["___ approved it? The manager.","Who","What","Why","Resposta é pessoa."],["___ are you late? Because of the traffic.","Why","How","When","Because."],["___ many deliveries are open?","How","What","Which","Quantidade."],["___ does the truck go? To Curitiba.","Where","When","Who","Resposta é lugar."]]);
+T("Present Continuous","Present continuous","⏳","Ações acontecendo agora.",
+["I'm testing the scenario now. = Estou testando o cenário agora.","They are loading the truck. = Eles estão carregando o caminhão.","Are you working on the ticket? = Você está trabalhando no chamado?","The system is not responding. = O sistema não está respondendo."],
+["am/is/are + verbo-ing.","Consoante dobrada: plan, planning.","Palavras-chave: now, right now, at the moment."],
+[["I ___ the data right now.","am checking","check","checks","Right now."],["She is ___ a report.","writing","writeing","write","O e final cai."],["We are ___ the next phase.","planning","planing","plan","Dobra o n."],["___ they testing today?","Are","Do","Is","They."],["The truck ___ now.","is arriving","arrives yesterday","arrive","Agora."]]);
+T("Can e can't","Can and can't","🔑","Habilidade e permissão.",
+["I can speak a little English. = Falo um pouco de inglês.","Can you share your screen? = Pode compartilhar a tela?","I can't open the file. = Não consigo abrir o arquivo.","Can I ask a question? = Posso fazer uma pergunta?"],
+["Sem 'to': I can go.","Sem -s: she can.","can't tem som mais aberto e forte que can."],
+[["She ___ configure the profile.","can","cans","can to","Modal não muda."],["___ you hear me?","Can","Do can","Are","Pergunta comum em call."],["I ___ access the system. It is down.","can't","can","don't can","Sistema fora."],["He can ___ the Cockpit.","use","uses","to use","Forma base."],["___ I share my screen?","Can","Am","Does","Permissão."]]);
+T("Como está o tempo","What's the weather like?","⛅","Falar do clima, ótimo para quebrar o gelo em reuniões.",
+["What's the weather like? = Como está o tempo?","It's sunny and warm. = Está ensolarado e quente.","It's raining a lot here. = Está chovendo muito aqui.","It was cold yesterday. = Ontem fez frio."],
+["Clima sempre com 'it'.","sun -> sunny, rain -> rainy, cloud -> cloudy.","'like' aqui não é gostar, é 'como é'."],
+[["What's the weather like?","It's cloudy.","Yes, I like it.","It's ten o'clock.","Descreva o céu."],["___ raining now.","It's","Is","There","Clima pede sujeito it."],["It's very ___. Take a coat.","cold","hot","sunny","Casaco."],["It ___ hot yesterday.","was","is","were","Passado."],["The adjective from ‘wind’ is…","windy","winded","winding","Termina em -y."]]);
+T("Adjetivos","Adjectives","🎨","Descrever pessoas, coisas e problemas.",
+["It is an urgent ticket. = É um chamado urgente.","The system is slow today. = O sistema está lento hoje.","We have a new carrier. = Temos uma nova transportadora.","The data is wrong. = Os dados estão errados."],
+["Adjetivo vem ANTES do substantivo: new order.","Adjetivo não vai para o plural: new orders.","-ed = como alguém se sente; -ing = o que causa."],
+[["Choose the correct form.","an urgent ticket","a ticket urgent","an urgents ticket","Antes do substantivo."],["The opposite of ‘slow’ is…","fast","late","low","Rápido."],["We have two ___ orders.","new","news","newes","Sem plural."],["The meeting was boring. I was ___.","bored","boring","bore","Como me senti."],["The data is not correct. It is ___.","wrong","right","clean","Errado."]]);
+T("Some, any, much, many","Countables","⚖️","Contáveis e incontáveis.",
+["We have some errors. = Temos alguns erros.","Do you have any questions? = Você tem perguntas?","How many pallets? = Quantos paletes?","We don't have much time. = Não temos muito tempo."],
+["many = contável; much = incontável.","some em afirmativas; any em negativas e perguntas.","information não tem plural."],
+[["How ___ trucks do we need?","many","much","some","Caminhões se contam."],["We don't have ___ time.","much","many","a","Tempo não se conta."],["I need some ___.","information","informations","an information","Incontável."],["Do you have ___ questions?","any","much","a","Pergunta."],["There are ___ open orders.","some","much","an","Afirmativa plural."]]);
+T("Passado: was / were","Past of to be","🕰️","O passado do verbo to be.",
+["I was in a meeting. = Eu estava em reunião.","The orders were blocked. = As ordens estavam bloqueadas.","Was the test successful? = O teste deu certo?","He wasn't at the office. = Ele não estava no escritório."],
+["I/he/she/it was; you/we/they were.","Pergunta: Was it...? Were they...?","born: I was born in 1990."],
+[["The system ___ down yesterday.","was","were","is","It."],["The users ___ happy.","were","was","be","Plural."],["___ you at the meeting?","Were","Was","Did","You."],["I ___ born in Brazil.","was","am","did","Nascimento."],["It ___ my fault.","wasn't","weren't","didn't","It + negativa."]]);
+T("Simple Past regular","Regular verbs","⏪","Verbos que ganham -ed.",
+["I tested the interface. = Testei a interface.","We updated the rates. = Atualizamos as tarifas.","Did you check the log? = Você conferiu o log?","They didn't confirm. = Eles não confirmaram."],
+["-ed soa t (checked), d (planned) ou id (tested).","study vira studied; plan vira planned.","Com did, o verbo volta à base."],
+[["Yesterday I ___ the data.","validated","validate","validates","Ontem."],["We ___ the loads last week.","planned","planed","plan","Dobra o n."],["Did he ___ the file?","attach","attached","attaches","Depois de did."],["She didn't ___ the order.","release","released","releases","Depois de didn't."],["The past of ‘study’ is…","studied","studyed","studed","Consoante + y."]]);
+T("Simple Past irregular","Irregular verbs","🔀","Verbos que mudam de forma.",
+["I went to the client. = Fui ao cliente.","She sent the email. = Ela enviou o e-mail.","We had a problem. = Tivemos um problema.","He set up the system. = Ele configurou o sistema."],
+["Decore em grupos: send/sent, spend/spent.","set, put e cut não mudam.","find/found, buy/bought, make/made."],
+[["The past of ‘send’ is…","sent","sended","send","Troca d por t."],["We ___ a meeting yesterday.","had","have","haved","Passado de have."],["I ___ the error last night.","found","find","finded","find muda a vogal."],["He ___ up the profile last week.","set","setted","sets","Não muda."],["They ___ home late.","went","goed","gone","Passado de go."]]);
+T("Futuro","Will and going to","🔮","Planos, promessas e previsões.",
+["I will send it today. = Vou enviar hoje.","We are going to test on Friday. = Vamos testar na sexta.","Will the job run tonight? = O job vai rodar hoje à noite?","I won't be late. = Não vou me atrasar."],
+["will = decisão na hora ou promessa.","going to = plano já decidido.","will not = won't."],
+[["The phone is ringing. I ___ answer it.","will","am going","going to","Decisão na hora."],["We are ___ to migrate next month.","going","go","will","Plano."],["I ___ forget. I promise.","won't","don't will","willn't","Negativa de will."],["She will ___ the rates tomorrow.","update","updates","to update","Base."],["___ they going to approve it?","Are","Will","Do","Going to usa to be."]]);
+T("Comparar","Comparatives and superlatives","📊","Maior, melhor, o mais rápido.",
+["This route is shorter. = Esta rota é mais curta.","Carrier A is more expensive than B. = A transportadora A é mais cara que a B.","It is the best option. = É a melhor opção.","Today is busier than yesterday. = Hoje está mais corrido que ontem."],
+["Curto: -er / the -est.","Longo: more / the most.","good, better, best; bad, worse, worst."],
+[["This route is ___ than that one.","cheaper","more cheap","cheapest","Adjetivo curto."],["Ocean freight is ___ than air freight.","slower","more slow","slowest","Comparativo."],["It is the ___ expensive option.","most","more","much","Superlativo longo."],["The new process is ___ than the old one.","better","gooder","best","Irregular."],["It was the ___ day of the month.","busiest","busyest","most busy","y vira i."]]);
+T("Modais","Should, must, have to, might","🚦","Conselho, obrigação e possibilidade.",
+["You should test it first. = Você deveria testar primeiro.","We must follow the process. = Temos que seguir o processo.","I have to finish today. = Tenho que terminar hoje.","It might be a bug. = Pode ser um erro."],
+["should = conselho; must / have to = obrigação.","mustn't = proibido; don't have to = não precisa.","might / may = talvez. could = pedido educado."],
+[["You ___ back up before changing. It's a good idea.","should","might not","mustn't","Conselho."],["You ___ delete production data. It's forbidden.","mustn't","don't have to","should","Proibido."],["It's optional. You ___ fill this field.","don't have to","mustn't","can't","Não é necessário."],["I'm not sure. It ___ be a custom code issue.","might","must to","should to","Talvez."],["___ you help me, please?","Could","Might to","Must","Pedido educado."]]);
+T("Imperativo","Giving instructions","📋","Dar passo a passo, como em um manual.",
+["Open the transaction. = Abra a transação.","Click on Save. = Clique em Salvar.","Don't change this setting. = Não altere esta configuração.","First, select the order. Then, release it. = Primeiro, selecione a ordem. Depois, libere."],
+["Use o verbo base, sem sujeito.","Negativa: Don't + verbo.","Ordem: first, then, next, finally."],
+[["___ the Save button.","Click","Clicks","Clicking","Verbo base."],["___ close the window yet.","Don't","Not","Doesn't","Negativa."],["___, open SPRO. Then, create the entry.","First","Finally","After that all","Começo."],["Please ___ the delivery number.","enter","enters","to enter","Base."],["___, save your changes. That's all.","Finally","First","Before","Último passo."]]);
+T("Phrasal verbs no trabalho","Work phrasal verbs","⚙️","Verbos com partícula que aparecem em calls.",
+["Let's follow up tomorrow. = Vamos retomar amanhã.","Can you look into this issue? = Pode investigar este problema?","Please log in to the system. = Faça login no sistema.","We need to carry out more tests. = Precisamos realizar mais testes."],
+["look into = investigar; look for = procurar.","follow up = dar retorno; put off = adiar.","figure out = descobrir, entender."],
+[["I will ___ into the error.","look","see","watch","Investigar."],["Please ___ in with your user.","log","enter to","open","Login."],["The meeting was put ___ to Friday.","off","out","up of","Adiar."],["We need to figure ___ the root cause.","out","off","in","Descobrir."],["I'll follow ___ with the carrier.","up","on to","in","Dar retorno."]]);
+T("Past Continuous","Past continuous","🎞️","Algo que estava acontecendo.",
+["I was testing when it crashed. = Eu estava testando quando travou.","They were loading the truck at nine. = Eles estavam carregando às nove.","What were you doing? = O que você estava fazendo?","While I was working, she called. = Enquanto eu trabalhava, ela ligou."],
+["was/were + -ing.","Ação longa: continuous; interrupção: simple past.","while + continuous; when + simple past."],
+[["I ___ when the system crashed.","was testing","tested was","am testing","Ação em andamento."],["They ___ working at 8 p.m.","were","was","did","They."],["She called while I ___ lunch.","was having","had been","am having","Em andamento."],["He was driving when the phone ___.","rang","was ring","rings","Interrupção."],["What ___ you doing yesterday at three?","were","did","are","You no passado."]]);
+T("Present Perfect","Present perfect","✅","Passado com ligação com o presente.",
+["I have finished the test. = Terminei o teste.","She has worked here for two years. = Ela trabalha aqui há dois anos.","Have you ever used SAP EWM? = Você já usou SAP EWM?","We haven't received the PoD yet. = Ainda não recebemos o comprovante."],
+["have/has + particípio.","for = duração; since = ponto de início.","already = já; yet = ainda (negativa e pergunta)."],
+[["I have ___ the order.","created","create","creating","Particípio."],["She ___ already sent it.","has","have","is","She."],["We have used TM ___ 2023.","since","for","from","Ponto de início."],["Have you ___ the email?","seen","saw","see","Particípio de see."],["The carrier hasn't confirmed ___.","yet","already","ever","Ainda."]]);
+T("Perfect ou Past","Present perfect vs simple past","⚔️","Escolher o tempo certo.",
+["I have updated the table. = Atualizei a tabela (o efeito vale agora).","I updated it yesterday. = Atualizei ontem.","Have you tested it? Yes, I tested it on Monday. = Já testou? Sim, na segunda.","He has never missed a deadline. = Ele nunca perdeu um prazo."],
+["Data ou hora definida = simple past.","Sem tempo definido ou até agora = present perfect.","yesterday, ago, last week pedem simple past."],
+[["I ___ it last week.","fixed","have fixed","has fixed","Last week."],["I ___ it. You can test now.","have fixed","was fix","fix yesterday","Vale agora."],["When ___ you create the order?","did","have","has","When pede momento definido."],["We ___ three tickets so far.","have closed","close yesterday","did closed","so far = até agora."],["He left two hours ___.","ago","since","for","Há duas horas."]]);
+T("Se acontecer","First conditional","🌱","Condições reais no futuro.",
+["If the carrier accepts, we will dispatch. = Se a transportadora aceitar, vamos despachar.","If it rains, the truck will be late. = Se chover, o caminhão vai atrasar.","I'll call you if I find an error. = Te ligo se achar um erro.","Unless we test it, we can't go live. = A menos que testemos, não dá para subir."],
+["If + presente, will + verbo.","Não use will logo depois do if.","unless = if not."],
+[["If he ___, we will start.","approves","will approve","approved","Depois do if, presente."],["If the test fails, we ___ it.","will fix","fixed","fixes","Consequência futura."],["___ you save, you will lose the data.","Unless","If","When not to","A menos que."],["I will help you if you ___ me.","ask","will ask","asked","Presente."],["If they are late, what ___ we do?","will","did","are","Futuro."]]);
+T("Se fosse","Second conditional","💭","Situações hipotéticas.",
+["If I had more time, I would automate it. = Se eu tivesse mais tempo, automatizaria.","If I were you, I would test again. = Se eu fosse você, testaria de novo.","What would you do? = O que você faria?","We could save money if we consolidated loads. = Poderíamos economizar se consolidássemos cargas."],
+["If + passado, would + verbo.","If I were you = fórmula de conselho.","would = terminação -ria."],
+[["If I ___ you, I would ask.","were","am","will be","Fórmula fixa."],["If we had a budget, we ___ it.","would buy","will buy","bought would","Hipótese."],["I would travel if I ___ money.","had","have","would have","Passado depois do if."],["What would you ___?","do","did","done","Base após would."],["If she spoke German, she ___ work there.","could","can","will","Possibilidade hipotética."]]);
+T("Voz passiva","Passive voice","🔄","Muito usada em documentação SAP.",
+["The order is created by the system. = A ordem é criada pelo sistema.","The goods were delivered yesterday. = A mercadoria foi entregue ontem.","The costs will be settled. = Os custos serão liquidados.","The data has been updated. = Os dados foram atualizados."],
+["to be + particípio.","O tempo fica no verbo to be.","'by' mostra quem fez."],
+[["The freight order is ___ by TM.","created","create","creating","Particípio."],["The goods ___ delivered yesterday.","were","are","have","Passado plural."],["The invoice will ___ sent.","be","is","been","Após will."],["The table has ___ updated.","been","be","being","Após has."],["The cost is calculated ___ the system.","by","from","of","Agente."]]);
+T("Orações relativas","Relative clauses","🔗","who, which, that, where, whose.",
+["The carrier who delivers on time wins. = A transportadora que entrega no prazo vence.","This is the report that I created. = Este é o relatório que criei.","The Cockpit is where we plan loads. = O Cockpit é onde planejamos cargas.","The client whose order is late called. = O cliente cujo pedido atrasou ligou."],
+["who = pessoas; which = coisas; that = ambos.","where = lugar; whose = cujo.","Pode omitir 'that' quando é objeto."],
+[["The consultant ___ helped me is great.","who","which","where","Pessoa."],["The job ___ failed runs at night.","that","who","where","Coisa."],["This is the warehouse ___ we store it.","where","which","who","Lugar."],["The user ___ password expired is here.","whose","who's","which","Cujo."],["SPRO is the place ___ you customize TM.","where","who","what","Lugar."]]);
+T("Discurso indireto","Reported speech","🗣️","Contar o que alguém disse.",
+["He said he was busy. = Ele disse que estava ocupado.","She told me the order was ready. = Ela me disse que a ordem estava pronta.","They asked if we could help. = Perguntaram se poderíamos ajudar.","The client said they would approve it. = O cliente disse que aprovaria."],
+["O tempo volta um passo: is -> was, will -> would.","said (sem pessoa); told + pessoa.","Pergunta sim/não usa if."],
+[["‘I am tired.’ He said he ___ tired.","was","is being","will","is volta para was."],["She ___ me it was done.","told","said","spoke","Há uma pessoa depois."],["‘I will send it.’ He said he ___ send it.","would","will to","did","will vira would."],["He asked ___ I was ready.","if","that","what if to","Sim ou não."],["They ___ that the test passed.","said","told","asked to","Sem pessoa."]]);
+T("Reuniões e e-mails","Meetings and emails","🏆","A casa final: se posicionar em inglês no trabalho.",
+["Let me share my screen. = Deixe-me compartilhar a tela.","Could you clarify that point? = Poderia esclarecer esse ponto?","I've been working on the integration. = Venho trabalhando na integração.","I look forward to hearing from you. = Fico no aguardo do seu retorno.","To sum up, we go live on Monday. = Resumindo, subimos na segunda."],
+["Daily: Yesterday I..., today I will..., I'm blocked by...","E-mail: Hi / Dear, depois Best regards.","have been + -ing = venho fazendo."],
+[["You didn't understand. You say:","Could you say that again, please?","What? Say!","Repeat now.","Educado."],["I've been ___ on this since Monday.","working","work","worked","have been + -ing."],["A polite ending for an email:","Best regards","Bye bye","That's it","Formal."],["I'm blocked ___ a missing authorization.","by","for to","of","Bloqueado por."],["I look forward to ___ from you.","hearing","hear","heard","Após 'forward to' vem -ing."]]);
+
+/* [pergunta, tradução, inícios de resposta, dica, vocabulário, exemplo] */
+const TALK = [
+["What do you do in your job?","O que você faz no seu trabalho?",["I work as a...","I'm responsible for...","My job is to..."],"Diga o cargo, a área e uma tarefa. Depois de 'responsible for' o verbo leva -ing: responsible for planning.",["SAP TM","plan","maintain"],"I work as an SAP TM consultant. I'm responsible for maintaining rate tables and supporting the planning team."],
+["What does your typical day look like?","Como é um dia típico seu?",["First, I check...","Then, I usually...","At the end of the day, I..."],"Use Present Simple e conte em ordem: first, then, after that, finally.",["check","update","track"],"First, I check my tickets. Then, I usually update master data. At the end of the day, I track the open orders."],
+["What did you work on yesterday?","No que você trabalhou ontem?",["Yesterday I...","I spent the morning...","I also..."],"Tudo no Simple Past: tested, updated, fixed, sent.",["test","fix","send"],"Yesterday I tested a new scenario and fixed an error. I also sent the results to the key user."],
+["What are you going to do today?","O que você vai fazer hoje?",["Today I'm going to...","I'll start by...","My priority is..."],"Plano já decidido usa 'going to'. Depois de 'start by' vem -ing.",["review","validate","schedule"],"Today I'm going to review the specification. I'll start by validating the rates."],
+["Is there anything blocking you?","Há algo te travando?",["I'm blocked by...","I'm waiting for...","No blockers so far."],"Diga o bloqueio, de quem você depende e o que precisa.",["access","approve","raise a ticket"],"I'm waiting for the manager to approve my access. I raised a ticket yesterday."],
+["How do you plan a transport in SAP TM?","Como você planeja um transporte no SAP TM?",["First, we open the Transportation Cockpit...","We select the freight units...","After that, we create..."],"Explique como um passo a passo. Pode usar 'we' para falar do time.",["Transportation Cockpit","freight unit","consolidate","freight order"],"First, we open the Transportation Cockpit. We select the freight units, consolidate them and create a freight order."],
+["What is the difference between a freight order and a freight booking?","Qual a diferença entre ordem de frete e reserva de frete?",["A freight order is used for...","A freight booking, on the other hand, is for...","The main difference is..."],"'On the other hand' serve para comparar duas coisas.",["freight order","freight booking","land","ocean","air"],"A freight order is used for land transportation. A freight booking, on the other hand, is for ocean or air."],
+["How do you choose and assign a carrier?","Como você escolhe e atribui uma transportadora?",["We can assign the carrier directly or...","We tender the load to...","It depends on..."],"'It depends on...' dá tempo para pensar e soa natural.",["assign","tender","carrier","rate"],"It depends on the lane. We can assign the carrier directly or tender the load to three carriers."],
+["How are freight costs calculated and settled?","Como os custos de frete são calculados e liquidados?",["The system calculates the costs based on...","Then the settlement document...","Finally, finance..."],"Processo fica ótimo na voz passiva: The costs are calculated. The document is sent.",["calculate","charge","rate table","freight agreement","settle"],"The costs are calculated based on the freight agreement and its rate tables. Then we settle them and send the document to finance."],
+["Tell me about a problem you solved recently.","Conte um problema que você resolveu há pouco.",["We had an issue with...","I found out that...","To solve it, I..."],"Três partes: problema, causa, solução. Tudo no passado.",["find out","fix","test","master data"],"We had an issue with charge calculation. I found out that the rate table was outdated. To solve it, I updated it and tested again."],
+["Which systems does SAP TM integrate with in your project?","Com quais sistemas o SAP TM se integra no seu projeto?",["In our project, TM is integrated with...","We receive deliveries from...","We send... to..."],"'receive from' = receber de. 'send to' = enviar para.",["integrate","ERP","EWM","delivery","map"],"In our project, TM is integrated with the ERP and EWM. We receive deliveries from the ERP."],
+["What would you improve in your current process?","O que você melhoraria no processo atual?",["I would improve...","It would be better if...","We could..."],"'would' e 'could' deixam a sugestão educada.",["improve","develop","customize","trigger"],"I would improve the communication with carriers. We could trigger an automatic email when the status changes."],
+["How do you track a shipment?","Como você rastreia um embarque?",["We track it by...","You can see the status in...","When the goods arrive,..."],"Cite onde se vê o status e qual documento confirma a entrega.",["track","status","Proof of Delivery","consignee"],"We track it by the events in the freight order. When the goods arrive, the consignee signs the Proof of Delivery."],
+["Have you ever worked on a go-live?","Você já participou de um go-live?",["Yes, I have. I worked on...","The hardest part was...","Not yet, but..."],"'Have you ever' é Present Perfect. Ao dar detalhes, mude para Simple Past.",["execute","validate","support"],"Yes, I have. I worked on a go-live last year. The hardest part was validating the master data."],
+["A carrier rejected the load. What do you do?","Uma transportadora recusou a carga. O que você faz?",["First, I would check...","Then I would tender it to...","I would also inform..."],"Situação hipotética usa 'I would + verbo'.",["tender","carrier","update","dispatch"],"First, I would check the reason. Then I would tender it to another carrier and update the planner."],
+["Can you explain SAP TM to someone who doesn't know it?","Pode explicar o SAP TM para quem não conhece?",["Basically, it is a system that...","It helps companies to...","For example,..."],"Fale simples e dê um exemplo. 'Basically' é um ótimo começo.",["plan","execute","calculate","transport"],"Basically, it is a system that helps companies plan and execute transportation and calculate freight costs."]];
+let talkOrder=null;
+function talk(n){
+  if(!talkOrder) talkOrder=TALK.map((_,i)=>i);
+  n=Math.min(Math.max(n||1,1),TALK.length);
+  const [q,pt,starts,tip,voc,ex,tag='Seu trabalho']=TALK[talkOrder[n-1]];
+  $('view').innerHTML='<h2>Vamos falar do seu trabalho?</h2><p class="lead">Ouça a pergunta, pense um pouco e responda em voz alta. Não existe uma única resposta certa.</p><div class="flash"><div class="lead" style="margin:0">Pergunta '+n+' de '+TALK.length+' · <b>'+esc(tag)+'</b></div><div class="word" style="font-size:clamp(1.3rem,5.5vw,1.9rem)">'+esc(q)+'</div><div class="row">'+spk(q,'Ouvir')+'<button class="btn sm" id="tr">Ver tradução</button><button class="btn sm" id="rcd">⏺ Gravar minha resposta</button></div><p class="lead" id="pt" hidden style="margin:10px 0 0">'+esc(pt)+'</p><div class="pron" id="pl"></div></div><div class="row" style="justify-content:space-between;margin:12px 0"><button class="btn" id="prev"'+(n===1?' disabled style="opacity:.4"':'')+'>← Anterior</button><button class="btn" id="mix">🔀 Embaralhar</button><button class="btn fill" id="nxt">Próxima →</button></div><div class="panel"><h3 style="margin-top:0">🚀 Como começar a resposta</h3>'+starts.map(s=>'<div class="line">'+spk(s)+'<div>'+esc(s)+'</div></div>').join('')+'</div><div class="panel"><h3 style="margin-top:0">💡 Dica para responder</h3><p style="margin:0">'+esc(tip)+'</p><h3>🧰 Palavras para usar</h3><div class="row">'+voc.map(w=>spk(w,esc(w))).join('')+'</div></div><div class="panel"><button class="btn" id="exb">Ver um exemplo de resposta</button><div id="exa" hidden><p>'+esc(ex)+'</p>'+spk(ex,'Ouvir o exemplo')+'</div></div>';
+  $('tr').onclick=()=>$('pt').hidden=!$('pt').hidden;
+  $('rcd').onclick=e=>record($('pl'),e.currentTarget,90000);
+  $('exb').onclick=()=>{$('exb').hidden=true;$('exa').hidden=false;};
+  $('prev').onclick=()=>go('trabalho-'+(n-1));
+  $('nxt').onclick=()=>go('trabalho-'+(n%TALK.length+1));
+  $('mix').onclick=()=>{talkOrder=shuffle(talkOrder);go('trabalho-1');};
+}
+
+/* uma pergunta por verbo do dicionário: [verbo, pergunta, tradução, inícios, dica, vocabulário, exemplo] */
+[
+["improve","How can you improve freight processes with SAP TM?","Como você pode melhorar os processos de frete com o SAP TM?",["We can improve them by...","One way to improve is...","SAP TM helps us..."],"Depois de 'by' o verbo leva -ing: by optimizing, by consolidating.",["improve","route","freight","consolidate"],"We can improve them by consolidating deliveries and optimizing routes."],
+["develop","Have you ever developed a report or an enhancement? Tell me about it.","Você já desenvolveu um relatório ou melhoria? Conte.",["Yes, we developed...","I wrote the specification for...","The goal was to..."],"Se só escreveu a especificação, diga isso: I wrote the functional spec.",["develop","report","interface","enhancement"],"Yes, we developed a report to show delayed freight orders. I wrote the functional specification."],
+["set up","How do you set up a new planning profile?","Como você configura um novo perfil de planejamento?",["First, we define...","Then we set up...","Finally, we test..."],"Passo a passo com first, then, finally.",["set up","planning profile","rule","test"],"First, we define the business requirement. Then we set up the profile and the rules. Finally, we test it."],
+["assign","When do you assign a driver or a vehicle to a freight order?","Quando você atribui um motorista ou veículo à ordem de frete?",["We assign it after...","Before the dispatch, we...","It is assigned when..."],"'after' e 'before' organizam a ordem das etapas.",["assign","driver","resource","freight order"],"We assign the resource and the driver after planning and before the dispatch."],
+["plan","What do you consider when you plan a load?","O que você considera ao planejar uma carga?",["I consider...","The most important thing is...","We also check..."],"Liste itens usando vírgulas e 'and' antes do último.",["plan","capacity","delivery date","lane","resource"],"I consider the capacity of the truck, the delivery date and the transportation lane."],
+["consolidate","Why is it important to consolidate deliveries?","Por que é importante consolidar remessas?",["It is important because...","When we consolidate,...","It reduces..."],"Responda com 'because' e dê um benefício.",["consolidate","delivery","cost","truck"],"It is important because we use fewer trucks and reduce freight costs."],
+["dispatch","What do you check before you dispatch a freight order?","O que você confere antes de despachar uma ordem de frete?",["Before dispatching, I check...","I make sure that...","If something is missing,..."],"'make sure that' = garantir que.",["dispatch","carrier","date","charge"],"Before dispatching, I make sure that the carrier, the dates and the charges are correct."],
+["calculate","What happens if the system does not calculate the freight charges?","O que acontece se o sistema não calcular os encargos de frete?",["If it doesn't calculate, I check...","The problem is usually...","Then I..."],"Use o first conditional: If it fails, I will check...",["calculate","charge","rate table","agreement","master data"],"If it doesn't calculate, I will check the freight agreement, the rate table and the master data."],
+["settle","Explain how you settle a freight order.","Explique como você liquida uma ordem de frete.",["After the transport is executed,...","We create the settlement document and...","Then it goes to..."],"Voz passiva: The document is created and sent to finance.",["settle","Freight Settlement Document","finance","cost"],"After the transport is executed, we create the freight settlement document and send the costs to finance."],
+["tender","How does the tendering process work?","Como funciona o processo de oferta às transportadoras?",["We send the load to...","The carriers can accept or...","If nobody accepts,..."],"Conte o que acontece se aceitarem e se recusarem.",["tender","carrier","quote","accept","reject"],"We tender the load to some carriers. They can accept, reject or send a quote."],
+["track","What information do you track during a transport?","Que informações você acompanha durante um transporte?",["We track...","The most important events are...","If there is a delay,..."],"Cite eventos: departure, arrival, delay, proof of delivery.",["track","departure","arrival","delay","Proof of Delivery"],"We track the departure, the arrival and the proof of delivery."],
+["trigger","Which actions can trigger an automatic email or output?","Que ações podem disparar um e-mail ou saída automática?",["A status change can trigger...","When the order is released,...","We use it to..."],"'can' mostra possibilidade e não leva 'to'.",["trigger","status","output","PPF"],"A status change can trigger an email. When the order is released, the carrier receives a message."],
+["integrate","What problems can happen when you integrate TM with the ERP?","Que problemas podem acontecer ao integrar o TM com o ERP?",["Sometimes...","A common problem is...","We solve it by..."],"'Sometimes' e 'usually' deixam a resposta mais precisa.",["integrate","delivery","interface","master data","error"],"A common problem is missing master data, so the delivery is not created in TM."],
+["update","When do you need to update a delivery date?","Quando você precisa atualizar uma data de entrega?",["We update it when...","If the truck is late,...","The customer asks us to..."],"'ask someone to do' = pedir que alguém faça.",["update","delivery date","delay","customer"],"We update it when the truck is late or when the customer asks us to change it."],
+["map","How do you map a new business scenario?","Como você mapeia um novo cenário de negócio?",["First, I talk to...","I ask questions like...","Then I document..."],"Mostre que você ouve o cliente antes de configurar.",["map","scenario","key user","field"],"First, I talk to the key user. Then I map the scenario and the fields and document everything."],
+["validate","How do you validate that a configuration is correct?","Como você valida que uma configuração está correta?",["I validate it by...","We run a test with...","The key user confirms..."],"'by + -ing' explica como: by testing.",["validate","test","determination rule","key user"],"I validate it by testing in the quality system. Then the key user confirms the result."],
+["schedule","How do you schedule pickup and delivery windows?","Como você programa janelas de coleta e entrega?",["We define the windows based on...","The shipper is available from... to...","We also schedule jobs to..."],"Horários: from eight to five, at nine a.m.",["schedule","pickup","delivery","shipper","consignee"],"We define the windows based on the shipper and consignee opening hours."],
+["customize","What do you usually customize in SPRO?","O que você costuma parametrizar na SPRO?",["I usually customize...","For example, the freight order types...","It depends on..."],"'usually' vem antes do verbo principal.",["customize","SPRO","freight order type","charge type"],"I usually customize freight order types and planning settings in SPRO."],
+["execute","What happens when a carrier executes a freight order?","O que acontece quando a transportadora executa uma ordem de frete?",["First, the carrier picks up...","During the execution, we...","At the end,..."],"Terceira pessoa ganha -s: the carrier picks up, delivers.",["execute","pick up","deliver","event"],"The carrier picks up the goods, we track the events and the carrier delivers them to the consignee."],
+["maintain","Which master data do you maintain?","Quais dados mestres você mantém?",["I maintain...","We also have to keep... updated","Without this data,..."],"Liste os cadastros e diga por que importam.",["maintain","location","resource","business partner","rate table"],"I maintain locations, resources, business partners and rate tables. Without this data, planning does not work."]
+].forEach(([verb,q,pt,starts,tip,voc,ex],i)=>{
+  const item=[q,pt,starts,tip,voc,ex,'SAP · verbo '+verb];
+  TALK.splice(Math.min(i*2+1,TALK.length),0,item);
+});
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const DAY=86400000, KEY='flashcards_en_'+DATA.name;
+DATA.cards.forEach(c=>c.id=c.c+':'+c.w);
+
+/* ---------- progresso ---------- */
+let S={p:{},hw:{},path:{},at:0};
+try{const r=localStorage.getItem(KEY); if(r) S=Object.assign(S,JSON.parse(r));}catch(e){}
+let remote=null, saveT=null, today=0, slow=false;
+function save(){ S.at=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} push(); }
+function push(){ if(!remote) return; clearTimeout(saveT); saveT=setTimeout(()=>remote.set({json:JSON.stringify(S),at:S.at}).catch(()=>{}),1200); }
+async function sync(){
+  if(!window.claude?.use) return;
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const id=db&&user&&await user.id(); if(!id) return;
+    const ref=db.doc('data/users/'+id+'/progress'), snap=await ref.get();
+    const d=snap.exists?snap.data():null;
+    if(d && d.at>(S.at||0)){ S=Object.assign({p:{},hw:{},path:{}},JSON.parse(d.json)); remote=ref; if(!cardBusy) route(); }
+    else { remote=ref; if(S.at && (!d||S.at>d.at)) push(); }
+  }catch(e){}
+}
+const P=id=>S.p[id]||{seen:false,due:0,easy:0,mastered:false};
+const isNew=c=>{const p=P(c.id);return !p.seen&&!p.mastered;};
+const isDue=c=>{const p=P(c.id);return p.seen&&!p.mastered&&p.due<=Date.now();};
+const isDone=c=>P(c.id).mastered;
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3500);}
+
+/* ---------- áudio ---------- */
+const clean=t=>String(t).replace(/\(.*?\)/g,'').replace(/_{2,}/g,' ... ').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();
+function speak(t){
+  if(!('speechSynthesis' in window)) return toast('Este navegador não toca áudio. Tente no Chrome ou Safari.');
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(clean(t).replace(/ \/ /g,', '));
+  u.lang='en-US'; u.rate=slow?.55:.88;
+  const v=speechSynthesis.getVoices().find(v=>/en[-_]US/i.test(v.lang)); if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+const spk=(t,label)=>'<button type="button" class="btn sm" data-say="'+esc(t)+'" aria-label="Ouvir">🔊'+(label?' '+label:'')+'</button>';
+
+/* ---------- microfone ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const HOMO={ate:['eight'],read:['red','reed'],there:['their',"they're"],saw:['so'],ship:[],to:['two','too'],bill:['bil']};
+const norm=s=>s.toLowerCase().replace(/[‘’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];}
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+function grade(target,heard){
+  let best={s:0,h:heard[0]||'',miss:[]};
+  clean(target).split(' / ').forEach(alt=>{
+    const t=norm(alt);
+    heard.forEach(h=>{
+      const n=norm(h), words=t.split(' '), hw=n.split(' ');
+      const same=(w,x)=>w===x||(HOMO[w]||[]).includes(x);
+      const miss=words.filter(w=>!hw.some(x=>same(w,x)));
+      let s=same(t,n)?1:Math.max(sim(t.replace(/ /g,''),n.replace(/ /g,'')), words.length>1?1-miss.length/words.length:0);
+      if(s>best.s) best={s,h,miss};
+    });
+  });
+  return best;
+}
+let rec=null;
+function listen(target,box,btn){
+  if(rec){rec.stop();return;}
+  if(!SR){box.innerHTML='<div class="blk">A avaliação de pronúncia não funciona neste navegador. Abra no Google Chrome (ou Edge) no computador ou Android. Você ainda pode usar “Gravar minha voz”.</div>';return;}
+  try{speechSynthesis.cancel();}catch(e){}
+  const r=new SR(); rec=r; r.lang='en-US'; r.maxAlternatives=5; r.interimResults=false;
+  let got=false; const label=btn.textContent;
+  btn.textContent='⏹ Ouvindo… fale agora'; btn.classList.add('rec');
+  r.onresult=e=>{got=true;const g=grade(target,[...e.results[0]].map(a=>a.transcript)),p=Math.round(g.s*100);
+    const [cls,msg]=p>=90?['ok-t','Excelente! Foi entendido perfeitamente.']:p>=65?['mid-t','Quase lá. Ouça de novo, em modo devagar, e repita.']:['bad-t','Ainda não. Ouça o áudio e tente outra vez.'];
+    box.innerHTML='<div class="blk"><span class="score '+cls+'">'+p+'%</span> '+msg+'<br>Entendi: “'+esc(g.h)+'”'+(g.miss.length&&p<90?'<br>Capriche em: <b>'+esc(g.miss.join(', '))+'</b>':'')+'</div>';};
+  r.onerror=e=>{got=true;const m={'not-allowed':'O microfone não foi liberado aqui. Permita o microfone quando o navegador pedir. No app de celular ou desktop pode não funcionar: abra o link no Chrome.','service-not-allowed':'O reconhecimento de voz não está disponível aqui. Abra no Chrome.','no-speech':'Não ouvi nada. Toque de novo e fale perto do microfone.','audio-capture':'Nenhum microfone encontrado.','network':'O reconhecimento de voz precisa de internet.'};box.innerHTML='<div class="blk">'+esc(m[e.error]||'Não consegui avaliar. Tente de novo.')+'</div>';};
+  r.onend=()=>{rec=null;btn.textContent=label;btn.classList.remove('rec');if(!got)box.innerHTML='<div class="blk">Não ouvi nada. Tente de novo.</div>';};
+  try{r.start();}catch(e){r.onend();}
+}
+let mr=null;
+async function record(box,btn,max=15000){
+  if(mr){mr.stop();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[], m=new MediaRecorder(stream), label=btn.textContent; mr=m;
+    m.ondataavailable=e=>chunks.push(e.data);
+    m.onstop=()=>{stream.getTracks().forEach(t=>t.stop());mr=null;btn.textContent=label;btn.classList.remove('rec');
+      const url=URL.createObjectURL(new Blob(chunks,{type:m.mimeType}));
+      box.innerHTML='<div class="blk"><small>Sua voz, para comparar com o áudio</small><audio controls src="'+url+'" style="width:100%"></audio></div>';};
+    m.start(); btn.textContent='⏹ Parar gravação'; btn.classList.add('rec');
+    setTimeout(()=>{if(mr===m&&m.state==='recording')m.stop();},max);
+  }catch(e){box.innerHTML='<div class="blk">Não consegui usar o microfone aqui. Permita o acesso ou abra no Chrome.</div>';}
+}
+function stopMedia(){try{speechSynthesis.cancel();}catch(e){} try{rec&&rec.abort();}catch(e){} try{mr&&mr.stop();}catch(e){}}
+
+/* ---------- exercícios ---------- */
+function exercises(box,list,onDone){
+  box.innerHTML=''; let ans=0, ok=0;
+  list.forEach((a,i)=>{
+    const [q,right,w1,w2,hint,tr,pt]=a;
+    const d=document.createElement('div'); d.className='panel q';
+    d.innerHTML='<div class="qt"><span>'+(i+1)+'. '+esc(q)+'</span>'+spk(q)+'</div>'+(tr?'<div style="color:var(--mut)">'+esc(tr)+'</div>':'')+'<div class="opts"></div><div class="hint" hidden>💡 '+esc(hint)+'</div><div class="row" style="margin-top:8px"><button type="button" class="btn sm h">Ver dica</button></div><div class="fb" hidden></div>';
+    d.querySelector('.h').onclick=()=>d.querySelector('.hint').hidden=false;
+    shuffle([right,w1,w2]).forEach(o=>{
+      const r=document.createElement('div'); r.className='optr';
+      r.innerHTML='<button type="button" class="opt">'+esc(o)+'</button>'+(pt?'':spk(o));
+      const b=r.querySelector('.opt');
+      b.onclick=()=>{
+        d.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('ok');});
+        const good=o===right; if(!good)b.classList.add('bad'); else ok++; ans++;
+        const full=q.includes('___')?q.replace('___',right).replace(/___/g,''):right;
+        const f=d.querySelector('.fb'); f.hidden=false;
+        f.innerHTML=(good?'<span class="ok-t">✅ Isso mesmo!</span> ':'<span class="bad-t">❌ A certa está em verde.</span> ')+(pt?'':spk(full,'Ouvir a resposta'));
+        if(!good) d.querySelector('.hint').hidden=false;
+        if(ans===list.length) onDone(ok,list.length);
+      };
+      d.querySelector('.opts').appendChild(r);
+    });
+    box.appendChild(d);
+  });
+  const end=document.createElement('div'); end.id='result'; box.appendChild(end);
+}
+function result(ok,n,retry,back,backLabel){
+  const r=$('result'); r.innerHTML='<div class="panel"><div class="score">Você acertou '+ok+' de '+n+'.</div><div class="row" style="margin-top:10px"><button class="btn" id="again">Refazer</button><button class="btn fill" id="goBack">'+esc(backLabel)+'</button></div></div>';
+  $('again').onclick=retry; $('goBack').onclick=()=>go(back);
+}
+
+/* ---------- flashcards ---------- */
+let queue=[], cardBusy=false;
+const ORDER=['sapv','work','sapt','present','phrasal','past','structures','modal'];
+function catTile(k){
+  const m=DATA.cats[k], pool=DATA.cards.filter(c=>c.c===k);
+  return '<button class="tile" data-go="estudar-'+k+'"><b>'+esc(m.en)+'</b><span>'+esc(m.pt)+'</span><span>'+pool.filter(isNew).length+' novas · '+pool.filter(isDue).length+' p/ rever</span><span class="ic">'+m.icon+'</span></button>';
+}
+function vCards(){
+  const g=Math.min(today,10);
+  return '<h2>Flashcards</h2><p class="lead">Ouça, fale e marque como foi cada palavra.</p><div class="stats"><div class="stat"><b>'+DATA.cards.filter(isNew).length+'</b><span>palavras novas</span></div><div class="stat"><b>'+DATA.cards.filter(isDue).length+'</b><span>para rever</span></div><div class="stat"><b>'+DATA.cards.filter(isDone).length+'</b><span>no dicionário</span></div></div><div class="panel"><b>'+(today>=10?'🎉 Meta cumprida!':'🎯 Meta desta visita: 10 palavras')+'</b> ('+today+' / 10)<div class="bar"><i style="width:'+g*10+'%"></i></div></div><div class="tiles"><button class="tile hero" data-go="estudar-all"><b>🚀 Todas as categorias</b><span>Misturar tudo</span></button>'+ORDER.map(catTile).join('')+'</div>';
+}
+function study(key){
+  const pool=key==='all'?DATA.cards:DATA.cards.filter(c=>c.c===key);
+  queue=pool.filter(isDue).sort((a,b)=>P(a.id).due-P(b.id).due).concat(shuffle(pool.filter(isNew)));
+  nextCard(key);
+}
+function nextCard(key){
+  stopMedia(); const c=queue.shift(), v=$('view'); cardBusy=!!c;
+  if(!c){v.innerHTML='<button class="back" data-go="flashcards">← Categorias</button><div class="panel"><b>🎉 Nada mais para estudar aqui agora.</b><p>As palavras voltam no prazo que você escolheu.</p><button class="btn fill" data-go="flashcards">Escolher outra categoria</button></div>';return;}
+  const m=DATA.cats[c.c];
+  v.innerHTML='<button class="back" data-go="flashcards">← Categorias</button><div class="flash"><div class="lead" style="margin:0">'+m.icon+' '+esc(m.en)+' · faltam '+(queue.length+1)+'</div><div class="word">'+esc(c.w)+'</div><div class="row">'+spk(c.w,'Ouvir')+'<button class="btn sm" id="mic">🎤 Testar pronúncia</button><button class="btn sm" id="rcd">⏺ Gravar minha voz</button></div><div class="pron" id="pr"></div><div class="pron" id="pl"></div><p><button class="btn fill" id="flip">Ver tradução</button></p><div id="back" hidden><div style="font-size:1.5rem;font-weight:800">'+esc(c.t)+'</div><div class="blk"><small>Exemplo</small>'+esc(c.ex)+' '+spk(c.ex)+'</div><div class="blk tip"><small>Macete</small>'+esc(c.tip)+'</div><div class="blk"><small>Frase</small>'+esc(c.s)+' '+spk(c.s)+' <button class="btn sm" id="micS">🎤 Falar a frase</button><br><i>'+esc(c.sp)+'</i><div class="pron" id="prS"></div></div></div></div><div id="after"></div>';
+  $('mic').onclick=e=>listen(c.w,$('pr'),e.currentTarget);
+  $('rcd').onclick=e=>record($('pl'),e.currentTarget);
+  $('micS').onclick=e=>listen(c.s,$('prS'),e.currentTarget);
+  $('flip').onclick=()=>{
+    $('flip').hidden=true; $('back').hidden=false;
+    const wrong=[]; shuffle(DATA.cards.filter(x=>x.c===c.c)).forEach(x=>{if(wrong.length<2&&x.t!==c.t&&!wrong.includes(x.t))wrong.push(x.t);});
+    exercises($('after'),[['What does “'+c.w+'” mean?',c.t,wrong[0],wrong[1],'Pense na frase: '+c.s,'',1]],()=>{
+      const r=$('result'); r.innerHTML='<div class="panel"><b>Como foi essa palavra?</b><div class="rate"><button data-r="e" style="background:var(--okbg)">😄 Fácil<small>rever em 1 semana</small></button><button data-r="m" style="background:var(--midbg)">🙂 Médio<small>em 3 dias</small></button><button data-r="h" style="background:var(--badbg)">😓 Difícil<small>amanhã</small></button></div></div>';
+      r.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+        const p=Object.assign({},P(c.id)), k=b.dataset.r; p.seen=true; p.due=Date.now()+DAY*(k==='e'?7:k==='m'?3:1);
+        if(k==='e'&&++p.easy>=2){p.mastered=true;toast('🌟 “'+c.w+'” foi para o seu dicionário!');}
+        S.p[c.id]=p; today++; if(today===10)toast('🎉 Meta cumprida: 10 palavras!'); save(); nextCard(key); window.scrollTo(0,0);
+      });
+    });
+  };
+}
+
+/* ---------- homework ---------- */
+function vHw(){
+  return '<h2>Homework</h2><p class="lead">Escolha a semana e depois LIFE ou WORK. São 8 perguntas em cada.</p>'+WEEKS.map(w=>'<div class="panel"><h3 style="margin-top:0">📅 '+w.label+'</h3><div class="row">'+['life','work'].map(t=>{const s=S.hw[w.id+'-'+t];return '<button class="btn'+(t==='work'?' fill':'')+'" data-go="homework-'+w.id+'-'+t+'">'+(t==='life'?'🌴 LIFE':'💼 WORK')+(s!=null?' · '+s+'/8':'')+'</button>';}).join('')+'</div></div>').join('');
+}
+function hwRun(wid,t){
+  const w=WEEKS.find(x=>x.id===wid); if(!w||!w[t]) return go('homework');
+  $('view').innerHTML='<button class="back" data-go="homework">← Semanas</button><h2>'+w.label+' · '+t.toUpperCase()+'</h2><p class="lead">'+(t==='life'?'Perguntas do dia a dia.':'SAP TM e verbos do trabalho.')+'</p><div id="ex"></div>';
+  exercises($('ex'),w[t],(ok,n)=>{const k=wid+'-'+t;S.hw[k]=Math.max(ok,S.hw[k]||0);save();result(ok,n,()=>{route();window.scrollTo(0,0);},'homework','Voltar às semanas');});
+}
+
+/* ---------- caminho ---------- */
+const LEVELS={0:'Nível 1 · Básico',10:'Nível 2 · Rotina',20:'Nível 3 · Passado e futuro',27:'Nível 4 · Avançado'};
+function vPath(){
+  const done=PATH.filter((_,i)=>S.path[i+1]>=4).length, now=PATH.findIndex((_,i)=>!(S.path[i+1]>=4));
+  return '<h2>🗺️ Caminho do David</h2><p class="lead">35 casas, do básico ao avançado. Acerte 4 de 5 para concluir uma casa.</p><button class="tile hero" data-go="estudar-sapv" style="width:100%;margin-bottom:12px"><b>🚚 Aquecimento: flashcards só com verbos SAP</b><span>Os 20 verbos do dicionário SAP TM, com áudio e microfone</span></button><div class="panel"><b>'+done+' de 35 casas concluídas</b><div class="bar"><i style="width:'+done/35*100+'%"></i></div></div><div class="board">'+PATH.map((p,i)=>(LEVELS[i]?'<div class="lvl">'+LEVELS[i]+'</div>':'')+'<button class="sq'+(S.path[i+1]>=4?' done':i===now?' now':'')+'" data-go="caminho-'+(i+1)+'"><span class="n">'+(S.path[i+1]>=4?'✔ ':'')+(i+1)+'</span><span class="i">'+p.ic+'</span><b>'+esc(p.t)+'</b></button>').join('')+'</div>';
+}
+function topic(n){
+  const p=PATH[n-1]; if(!p) return go('caminho');
+  $('view').innerHTML='<button class="back" data-go="caminho">← Caminho</button><h2>'+p.ic+' Casa '+n+': '+esc(p.t)+'</h2><p class="lead">'+esc(p.en)+'. '+esc(p.intro)+'</p><p><button class="btn fill" id="pdf">⬇ Baixar material em PDF</button></p><div class="panel"><h3 style="margin-top:0">Exemplos</h3>'+p.ex.map(([e,t])=>'<div class="line">'+spk(e)+'<div>'+esc(e)+'<i>'+esc(t)+'</i></div></div>').join('')+'</div><div class="panel"><h3 style="margin-top:0">💡 Macetes</h3><ul>'+p.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div><h3>Exercícios</h3><div id="ex"></div><div class="row">'+(n>1?'<button class="btn" data-go="caminho-'+(n-1)+'">← Casa '+(n-1)+'</button>':'')+(n<35?'<button class="btn" data-go="caminho-'+(n+1)+'">Casa '+(n+1)+' →</button>':'')+'</div>';
+  $('pdf').onclick=e=>pdf(n,p,e.currentTarget);
+  exercises($('ex'),p.q,(ok,t)=>{S.path[n]=Math.max(ok,S.path[n]||0);save();result(ok,t,()=>{route();window.scrollTo(0,0);},'caminho','Voltar ao caminho');});
+}
+async function pdf(n,p,btn){
+  if(!window.jspdf) return toast('O gerador de PDF não carregou. Verifique a internet e recarregue.');
+  btn.disabled=true;
+  try{
+    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}); let y=18;
+    const fix=s=>String(s).replace(/->/g,'->').replace(/→/g,'->').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...');
+    const txt=(s,size=11,style='normal',gap=1.5)=>{doc.setFont('helvetica',style);doc.setFontSize(size);doc.splitTextToSize(fix(s),178).forEach(l=>{if(y>282){doc.addPage();y=18;}doc.text(l,16,y);y+=size*.45;});y+=gap;};
+    const head=s=>{y+=3;doc.setTextColor(0,100,217);txt(s,13,'bold',2);doc.setTextColor(29,45,62);};
+    doc.setTextColor(0,100,217);txt('Casa '+n+' - '+p.t,18,'bold');doc.setTextColor(29,45,62);txt(p.en+'. '+p.intro);
+    head('Exemplos');p.ex.forEach(([e,t])=>{txt(e,11,'bold',0);txt(t,10,'italic',2.5);});
+    head('Macetes');p.tips.forEach(t=>txt('- '+t));
+    head('Exercícios');const key=[];
+    p.q.forEach(([q,r,a,b,h],i)=>{const o=shuffle([r,a,b]);key.push((i+1)+') '+'abc'[o.indexOf(r)]+' - '+r);txt((i+1)+'. '+q,11,'bold',.5);o.forEach((x,j)=>txt('   ( ) '+'abc'[j]+') '+x,11,'normal',0));txt('   Dica: '+h,9,'italic',3);});
+    head('Gabarito');key.forEach(k=>txt(k,10,'normal',0));
+    const name='casa-'+String(n).padStart(2,'0')+'.pdf';
+    if(window.claude?.use){const d=await claude.use('downloads'); if(!d) toast('Download indisponível nesta visualização.'); else await d.save({filename:name,data:doc.output('blob')});}
+    else doc.save(name);
+  }catch(e){ if(e?.code!=='declined') toast('Não foi possível baixar o PDF. Tente de novo.'); }
+  btn.disabled=false;
+}
+
+/* ---------- dicionário ---------- */
+function vDict(){
+  return '<h2>Dicionário</h2><p class="lead">Suas palavras dominadas e o dicionário SAP TM.</p><h3>📖 Meu dicionário (marcadas como Fácil 2 vezes)</h3><div class="panel" id="mine"></div><h3>🚚 Dicionário SAP TM</h3><input class="search" id="q" placeholder="Buscar em inglês ou português" aria-label="Buscar"><div class="panel" id="gl"></div>';
+}
+const line=(c,extra)=>'<div class="line">'+spk(c.w)+'<div><b>'+esc(c.w)+'</b> · '+esc(c.t)+'<i>'+esc(c.s)+'</i></div>'+(extra||'')+'</div>';
+function dictFill(){
+  const mine=DATA.cards.filter(isDone);
+  $('mine').innerHTML=mine.length?mine.map(c=>line(c,'<button class="btn sm" data-rv="'+esc(c.id)+'">Rever</button>')).join(''):'Ainda vazio. Marque uma palavra como <b>Fácil</b> 2 vezes e ela vem para cá.';
+  $('mine').querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{S.p[b.dataset.rv]={seen:true,due:Date.now(),easy:0,mastered:false};save();dictFill();toast('A palavra voltou para a revisão.');});
+  const gl=()=>{const f=norm($('q').value.normalize('NFD'))||'';const k=s=>norm(s.normalize('NFD').replace(/[\u0300-\u036f]/g,''));const q=k($('q').value);$('gl').innerHTML=DATA.cards.filter(c=>(c.c==='sapv'||c.c==='sapt')&&k(c.w+' '+c.t).includes(q)).map(c=>line(c)).join('')||'Nada encontrado.';};
+  $('q').oninput=gl; gl();
+}
+
+/* ---------- navegação ---------- */
+let cur='flashcards';
+function go(h){ cur=h; try{history.replaceState(null,'','#'+h);}catch(e){} route(); window.scrollTo(0,0); }
+function route(){
+  stopMedia(); cardBusy=false; const [a,b,c]=cur.split('-'), v=$('view');
+  const tab=a==='estudar'?'flashcards':a;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x.dataset.go===tab?'page':'false'));
+  if(a==='estudar'&&(b==='all'||DATA.cats[b])) study(b);
+  else if(a==='homework') b?hwRun(b,c):v.innerHTML=vHw();
+  else if(a==='caminho') b?topic(+b):v.innerHTML=vPath();
+  else if(a==='trabalho') talk(+b);
+  else if(a==='dicionario'){v.innerHTML=vDict();dictFill();}
+  else v.innerHTML=vCards();
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]'); if(s) return speak(s.dataset.say);
+  const g=e.target.closest('[data-go]'); if(g) go(g.dataset.go);
+});
+$('slow').onchange=e=>slow=e.target.checked;
+$('reset').onclick=()=>{const b=$('reset'); if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para apagar tudo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Apagar meu progresso';},4000);return;} S={p:{},hw:{},path:{}};today=0;save();delete b.dataset.sure;b.textContent='Apagar meu progresso';route();};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(h&&h!==cur){cur=h;route();}});
+cur=location.hash.slice(1)||'flashcards'; route(); sync();
+</script>
+</body>
+</html>
